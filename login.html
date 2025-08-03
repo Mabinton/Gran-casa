@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Gran Cosa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.png">
+  <style>
+    body { background-color: #E6F0FA; font-family: 'Roboto', sans-serif; }
+    .navbar { background-color: #003087; }
+    .navbar-brand img { width: 150px; height: 60px; }
+    .nav-link { color: #FFFFFF !important; }
+    .nav-link:hover { color: #0056B3 !important; }
+    .footer { background-color: #003087; color: #FFFFFF; padding: 20px; text-align: center; }
+    .footer-logo img { width: 100px; height: 40px; }
+    .btn-primary { background-color: #007BFF; border: none; }
+    .btn-primary:hover { background-color: #0056B3; }
+    .login-container { max-width: 400px; margin: 20px auto; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="logo.png" alt="Gran Cosa Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#listings">Listings</a></li>
+          <li class="nav-item"><a class="nav-link" href="create-listing.html">Create Listing</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container login-container">
+    <h2 class="text-center">Login</h2>
+    <form id="login-form">
+      <div class="mb-3"><input type="email" class="form-control" id="email" placeholder="Email" required></div>
+      <div class="mb-3"><input type="password" class="form-control" id="password" placeholder="Password" required></div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+  </div>
+  <footer class="footer mt-5">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Gran Cosa Logo">
+    </div>
+    <p>Gran Cosa - Nigeria's Premier B2B Marketplace</p>
+    <p>Contact: support@grancosa.com | +234 902 820 9256</p>
+  </footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  const firebaseConfig = {
+  apiKey: "AIzaSyDgezA7110uWSruhQOa4Nl3IG4oZES2B8E",
+  authDomain: "grancosa-57020.firebaseapp.com",
+  projectId: "grancosa-57020",
+  storageBucket: "grancosa-57020.firebasestorage.app",
+  messagingSenderId: "1003127038037",
+  appId: "1:1003127038037:web:24987b0e151c89245b74dc"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => window.location.href = 'index.html')
+        .catch((error) => alert(error.message));
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

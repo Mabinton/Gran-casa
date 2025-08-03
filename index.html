@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gran Cosa - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.png">
+  <style>
+    body { background-color: #E6F0FA; font-family: 'Roboto', sans-serif; }
+    .navbar { background-color: #003087; }
+    .navbar-brand img { width: 150px; height: 60px; }
+    .nav-link { color: #FFFFFF !important; }
+    .nav-link:hover { color: #0056B3 !important; }
+    .footer { background-color: #003087; color: #FFFFFF; padding: 20px; text-align: center; }
+    .footer-logo img { width: 100px; height: 40px; }
+    .btn-primary { background-color: #007BFF; border: none; }
+    .btn-primary:hover { background-color: #0056B3; }
+    .search-bar { margin-left: 20px; }
+    .filter-section { margin-top: 20px; }
+    .ad-space { border: 2px solid #003087; background-color: #E6F0FA; text-align: center; padding: 10px; margin: 10px 0; }
+    .ad-space img { max-width: 100%; height: auto; }
+    .listing-card .logo-watermark { position: absolute; top: 10px; right: 10px; width: 50px; height: 20px; opacity: 0.3; }
+    @media (min-width: 768px) {
+      .ad-space { height: 90px; }
+      .listing-card .logo-watermark { width: 70px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="logo.png" alt="Gran Cosa Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <form class="d-flex search-bar" id="search-form">
+          <input class="form-control me-2" type="search" id="search-input" placeholder="Search listings..." aria-label="Search">
+          <select class="form-select me-2" id="category-filter">
+            <option value="">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Services">Services</option>
+            <option value="Construction">Construction</option>
+            <option value="Retail">Retail</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="Energy">Energy</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#listings">Listings</a></li>
+          <li class="nav-item"><a class="nav-link" href="create-listing.html">Create Listing</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Filter Section -->
+  <div class="container mt-5 filter-section">
+    <div class="row">
+      <div class="col-md-4">
+        <select class="form-select" id="location-filter">
+          <option value="">All Locations</option>
+          <option value="Lagos">Lagos</option>
+          <option value="Abuja">Abuja</option>
+          <option value="Port Harcourt">Port Harcourt</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" id="approval-filter">
+          <option value="">All Approvals</option>
+          <option value="true">Government Approved</option>
+          <option value="false">Not Approved</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listings Section -->
+  <div class="container mt-5" id="listings">
+    <h2 class="text-center">Featured Listings</h2>
+    <div id="listing-container" class="row"></div>
+  </div>
+
+  <!-- Ad Space -->
+  <div class="container">
+    <div class="ad-space">
+      <p>Placeholder Ad - 728x90px (Replace with your ad image or script)</p>
+      <!-- Example: Replace with <img src="ad-image.png" alt="Advertisement"> or Google AdSense code -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Gran Cosa Logo">
+    </div>
+    <p>Gran Cosa - Nigeria's Premier B2B Marketplace</p>
+    <p>Contact: support@grancosa.com | +234 902 820 9256</p>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDgezA7110uWSruhQOa4Nl3IG4oZES2B8E",
+  authDomain: "grancosa-57020.firebaseapp.com",
+  projectId: "grancosa-57020",
+  storageBucket: "grancosa-57020.firebasestorage.app",
+  messagingSenderId: "1003127038037",
+  appId: "1:1003127038037:web:24987b0e151c89245b74dc"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loadListings();
+        document.getElementById('search-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          loadListings();
+        });
+        document.getElementById('category-filter').addEventListener('change', loadListings);
+        document.getElementById('location-filter').addEventListener('change', loadListings);
+        document.getElementById('approval-filter').addEventListener('change', loadListings);
+      }
+    });
+
+    async function loadListings() {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const category = document.getElementById('category-filter').value;
+      const location = document.getElementById('location-filter').value;
+      const approval = document.getElementById('approval-filter').value;
+
+      let q = query(collection(db, "listings"));
+
+      if (category) q = query(q, where("category", "==", category));
+      if (location) q = query(q, where("location", "==", location));
+      if (approval) q = query(q, where("government_approved", "==", approval === "true"));
+
+      const querySnapshot = await getDocs(q);
+      const listingContainer = document.getElementById("listing-container");
+      listingContainer.innerHTML = "";
+
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        if (searchTerm && !data.company_name.toLowerCase().includes(searchTerm) && !data.description.toLowerCase().includes(searchTerm)) return;
+        const listingDiv = document.createElement("div");
+        listingDiv.className = "col-md-4 mb-3 position-relative listing-card";
+        listingDiv.innerHTML = `
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">${data.company_name}</h5>
+              <p class="card-text">${data.description}</p>
+              <p class="card-text">Location: ${data.location}</p>
+              <p class="card-text">Approved: ${data.government_approved ? 'Yes' : 'No'}</p>
+              <a href="profile.html?uid=${data.user_id}" class="btn btn-primary">View Profile</a>
+            </div>
+          </div>
+          <img src="logo.png" alt="Gran Cosa Watermark" class="logo-watermark">
+        `;
+        listingContainer.appendChild(listingDiv);
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
